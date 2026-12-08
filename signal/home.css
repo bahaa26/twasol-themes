@@ -1,0 +1,95 @@
+/* Tailwind CSS v3 source. Rebuild from template/ with:
+   tailwindcss -i home.css -o assets/site.css --content index.html --minify */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('instrument-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root { --ink: #090909; --paper: #f6f4f1; --muted: #b5b3b2; --red: #ff4149; --rule: #303030; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+body { margin: 0; background: var(--ink); color: var(--paper); font: 400 1rem/1.55 'Instrument Sans', Arial, sans-serif; }
+.shell { width: min(1280px, 88%); margin-inline: auto; }
+a, summary { touch-action: manipulation; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+.skip-link { position: absolute; z-index: 10; padding: 10px 16px; background: white; color: black; transform: translateY(-120%); }
+.skip-link:focus { transform: none; }
+.masthead { background: #060606; border-bottom: 1px solid var(--rule); }
+.nav-layout { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 78px; }
+.brand { justify-self: start; }
+.brand-name { font-size: 1.28rem; line-height: 1; font-weight: 700; letter-spacing: .065em; }
+.brand-name span { display: block; margin-top: 5px; font-size: .58rem; letter-spacing: .4em; }
+.primary-nav { gap: clamp(1.25rem, 3.4vw, 3.5rem); }
+.primary-nav a, .text-link, .contact-link { font-size: .92rem; font-weight: 600; }
+.primary-nav a { color: #d1d0ce; }
+.contact-link { justify-self: end; padding: .57rem 1rem; border: 1px solid #5c5857; border-radius: 4px; }
+.contact-link span, .text-link span, .contact-email span { color: var(--red); }
+.contact-link:hover, .primary-nav a:hover, .text-link:hover, address a:hover, footer a:hover { color: var(--red); }
+.hero { background: #000; border-bottom: 1px solid var(--rule); }
+.hero-art { z-index: -2; right: 0; top: 0; width: 65%; height: 100%; object-fit: cover; object-position: 57% 53%; mask-image: linear-gradient(90deg, transparent, black 20%); }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#000 23%,rgba(0,0,0,.91) 33%,transparent 64%); }
+.hero-inner { padding-block: clamp(4.5rem, 6.7vw, 7rem); }
+.eyebrow { display: flex; gap: .75rem; align-items: center; font: 600 .68rem/1.5 'Instrument Sans', Arial, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #d4d1d1; }
+.eyebrow::before { content: ''; width: 1.8rem; height: 2px; background: var(--red); }
+h1, h2, h3 { font-weight: 600; }
+h1 { font-size: clamp(4.1rem, 6.8vw, 7.25rem); line-height: .98; letter-spacing: -.05em; margin-block: 1.6rem; }
+h1 em { color: var(--red); font-style: normal; }
+.hero-copy { max-width: 29rem; font-size: clamp(1rem, 1.24vw, 1.15rem); line-height: 1.6; color: #c5c3c3; }
+.hero-actions { margin-top: 1.9rem; }
+.button { padding: .83rem 1.25rem; color: #0a0304; background: var(--red); border-radius: 4px; font-weight: 700; font-size: .94rem; }
+.button:hover { background: #ff6c73; }
+.button span, .contact-link span, .text-link span { font-size: 1.15rem; line-height: 1; }
+.text-link span { margin-left: .3rem; }
+.section-block { padding-block: clamp(3.5rem, 5.5vw, 5.5rem); }
+h2 { font-size: clamp(2.6rem, 4.1vw, 4.4rem); letter-spacing: -.06em; line-height: 1.05; }
+h2 span { color: var(--red); }
+.eyebrow + h2 { margin-top: .76rem; }
+.section-intro { max-width: 23rem; color: var(--muted); font-size: .98rem; }
+.service-grid { margin-top: 2.1rem; align-items: start; }
+.service-card { padding: clamp(1.2rem, 2vw, 2rem); min-height: 16.5rem; background: #131313; border: 1px solid #303030; border-radius: 6px; }
+.icon { width: 2.2rem; height: 2.2rem; color: var(--red); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+h3 { font-size: clamp(1.25rem, 1.55vw, 1.6rem); line-height: 1.2; letter-spacing: -.04em; margin-top: 1.65rem; }
+.service-card p { color: var(--muted); margin: .7rem 0 1.25rem; font-size: .94rem; line-height: 1.5; }
+details { margin-top: auto; border-top: 1px solid var(--rule); }
+summary { display: flex; justify-content: space-between; align-items: center; padding-top: .8rem; font-size: .85rem; font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; color: var(--red); font-size: 1.15rem; line-height: 1; }
+details[open] summary::after { content: '−'; }
+summary:hover { color: var(--red); }
+details ul { padding: .8rem 0 0 1.05rem; color: var(--muted); font-size: .9rem; list-style: disc; }
+details li::marker { color: var(--red); }
+.network { border-block: 1px solid var(--rule); background: #101010; }
+.network h2 { font-size: clamp(2.25rem, 3.25vw, 3.5rem); }
+.network-copy { color: var(--muted); margin: .9rem 0 1.5rem; }
+.vendor-list { display: grid; gap: .55rem; }
+.vendor-list li::before { content: ''; display: inline-block; width: .9rem; height: 1px; margin-right: .75rem; vertical-align: middle; background: var(--red); }
+.sector-list li { padding: .35rem .8rem; border: 1px solid #484545; border-radius: 3px; font-size: .88rem; }
+address { font-style: normal; }
+.contact-email { font-size: clamp(1.05rem, 2.45vw, 2rem); letter-spacing: -.04em; }
+.phone, footer { color: var(--muted); }
+footer { padding-block: 1.4rem; border-top: 1px solid var(--rule); font-size: .88rem; }
+footer small { font-size: inherit; }
+@media (min-width: 768px) {
+  #customers { border-left: 1px solid var(--rule); padding-left: clamp(2rem, 5.5vw, 5rem); }
+}
+@media (max-width: 767px) {
+  .shell { width: 89%; }
+  .nav-layout { grid-template-columns: 1fr auto; padding-top: .9rem; }
+  .brand img { width: 35px; }
+  .brand-name { font-size: 1.03rem; }
+  .primary-nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 1rem; padding-block: .9rem .75rem; }
+  .contact-link { grid-column: 2; grid-row: 1; font-size: .85rem; }
+  .hero-art { top: auto; bottom: 0; width: 100%; height: 58%; object-position: center 47%; mask-image: linear-gradient(180deg, transparent 0%, black 36%); }
+  .hero::after { background: linear-gradient(180deg,#000 32%,rgba(0,0,0,.9) 44%,transparent 72%); }
+  .hero-inner { padding-block: 3.5rem clamp(10rem, 38vw, 18rem); }
+  h1 { font-size: clamp(3.25rem, 10.2vw, 5.25rem); }
+  .hero-copy { max-width: 25rem; }
+  .service-card { min-height: auto; }
+  .section-intro { max-width: 30rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
