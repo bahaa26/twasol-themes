@@ -29,5 +29,9 @@ selection.querySelector('button').addEventListener('click', async () => {
     const textSelection = window.getSelection();
     textSelection.removeAllRanges();
     textSelection.addRange(range);
+    if (document.execCommand('copy')) {
+      textSelection.removeAllRanges();
+      output.textContent = 'تم النسخ. تقدر تبعت الاختيار للفريق.';
+    }
   }
 });
